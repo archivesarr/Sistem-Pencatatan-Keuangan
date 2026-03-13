@@ -28,28 +28,30 @@ class _EditTransactionPageState extends State<EditTransactionPage> {
   }
 
   void saveData() {
-    if (_formKey.currentState!.validate()) {
-      final String name = _nameController.text;
-      final String firstMonth = _firstMonthController.text;
-      final String lastMonth = _lastMonthController.text;
-      final double? amount = double.tryParse(_amountController.text);
+      if (_formKey.currentState!.validate()) {
+        final String name = _nameController.text;
+        final String firstMonth = _firstMonthController.text;
+        final String lastMonth = _lastMonthController.text;
+        final double? amount = double.tryParse(_amountController.text);
 
-      if (name.isNotEmpty &&
-          firstMonth.isNotEmpty &&
-          lastMonth.isNotEmpty &&
-          amount != null) {
-        final updatedTransaction = Transaction(
-          name: name,
-          firstMonth: firstMonth,
-          lastMonth: lastMonth,
-          amount: amount,
-          lastModified: DateTime.now().toIso8601String(),
-        );
+        if (name.isNotEmpty &&
+            firstMonth.isNotEmpty &&
+            lastMonth.isNotEmpty &&
+            amount != null) {
+          final updatedTransaction = Transaction(
+            name: name,
+            firstMonth: firstMonth,
+            lastMonth: lastMonth,
+            amount: amount,
+            lastModified: DateTime.now().toIso8601String(),
+          );
 
-        Navigator.pop(context, updatedTransaction);
+          // Mengembalikan data yang telah diedit ke HistoryPage
+          Navigator.pop(context, {'transaction': updatedTransaction, 'index': widget.index});
+        }
       }
     }
-  }
+
 
   @override
   Widget build(BuildContext context) {

@@ -19,7 +19,7 @@ class Transaction {
       lastModified: json['last_modified_on'] ?? 'Unknown',
       firstMonth: json['first_month'] ?? 'Unknown',
       lastMonth: json['last_month'] ?? 'Unknown',
-      amount: (json['amount'] ?? 0) / 1000,
+      amount: json['amount']?.toDouble() ?? 0.0, // Pastikan nilai amount double
     );
   }
 
